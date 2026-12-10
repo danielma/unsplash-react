@@ -22,7 +22,7 @@ const MY_ACCESS_KEY = "UNSPLASH_KEY_FROM_UNSPLASH"
 export default function UnsplashUploader() {
   return (
     <UnsplashReact
-      accessKey={MY_ACCESS_KEY}
+      unsplashAccessKey={MY_ACCESS_KEY}
       Uploader={withDefaultProps(Base64Uploader, { name: "event[logo]" })}
     />
   )
@@ -58,7 +58,8 @@ $ open http://localhost:10001/
 
 name                  | type                       | required | default   | description
 --------------------- | -------------------------- | -------- | --------- | -----------
-`accessKey`           | `string`                   | yes      | n/a       | Access key from the [Unsplash developer site](https://unsplash.com/oauth/applications)
+`unsplashAccessKey`   | `string`                   | yes      | n/a       | Access key from the [Unsplash developer site](https://unsplash.com/oauth/applications)
+`accessKey`           | `string`                   | no       | n/a       | **Deprecated.** Old name for `unsplashAccessKey`, which conflicts with the HTML `accesskey` attribute. Still works, with a console warning; it will be removed in a future release
 `applicationName`     | `string`                   | yes      | n/a       | Application name for [UTM tracking](https://medium.com/unsplash/unsplash-api-guidelines-28e0216e6daa)
 `columns`             | `number`                   | no       | 3         | Number of columns to show in search results
 `defaultSearch`       | `string`                   | no       | `""`      | A default search string. If not set, `react-unsplash` will show popular photos from Unsplash

@@ -24,6 +24,8 @@ import InsertIntoApplicationUploader from "./uploaders/insert_into_application_u
 
 function noop() {}
 
+let hasWarnedAccessKeyDeprecation = false
+
 const inputNoAppearanceStyle: React.CSSProperties = {
   border: "none",
   padding: 0,
@@ -44,7 +46,9 @@ interface SearchParams {
 }
 
 interface UnsplashPickerProps {
-  accessKey: string
+  unsplashAccessKey?: string
+  /** @deprecated Use `unsplashAccessKey`. React treats `accessKey` as the HTML `accesskey` attribute. */
+  accessKey?: string
   applicationName: string
   columns?: number
   defaultSearch?: string
@@ -111,8 +115,24 @@ export default class UnsplashPicker extends React.Component<
   }
 
   componentDidMount() {
+    const { unsplashAccessKey, accessKey } = this.props
+
+    /* eslint-disable no-console */
+    if (accessKey && !hasWarnedAccessKeyDeprecation) {
+      hasWarnedAccessKeyDeprecation = true
+      console.warn(
+        unsplashAccessKey
+          ? "UnsplashPicker: the `accessKey` prop is deprecated and is ignored because `unsplashAccessKey` is set. Remove `accessKey`."
+          : "UnsplashPicker: the `accessKey` prop is deprecated and will be removed in a future release. Use `unsplashAccessKey` instead."
+      )
+    }
+    if (!unsplashAccessKey && !accessKey) {
+      console.error("UnsplashPicker: the `unsplashAccessKey` prop is required.")
+    }
+    /* eslint-enable no-console */
+
     const unsplash = new UnsplashWrapper({
-      accessKey: this.props.accessKey,
+      accessKey: unsplashAccessKey || accessKey || "",
       __debug_chaosMonkey: this.props.__debug_chaosMonkey,
     })
 
