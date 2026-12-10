@@ -17,7 +17,7 @@ function Base64Example() {
     >
       <div style={{ height: "350px" }}>
         <UnsplashReact
-          accessKey={process.env.UNSPLASH_ACCESS_KEY!}
+          unsplashAccessKey={process.env.UNSPLASH_ACCESS_KEY!}
           applicationName="unsplash_react"
           Uploader={withDefaultProps(Base64Uploader, { name: "group[image]" })}
           columns={3}
@@ -57,7 +57,7 @@ class AWSExample extends React.Component<object, AWSExampleState> {
         )}
         <div style={{ height: "350px" }}>
           <UnsplashReact
-            accessKey={process.env.UNSPLASH_ACCESS_KEY!}
+            unsplashAccessKey={process.env.UNSPLASH_ACCESS_KEY!}
             applicationName="unsplash_react"
             Uploader={withDefaultProps(ExternalLocationUploader, {
               name: "file",
@@ -101,7 +101,7 @@ class AjaxExample extends React.Component<object, AjaxExampleState> {
         )}
         <div style={{ height: "350px" }}>
           <UnsplashReact
-            accessKey={process.env.UNSPLASH_ACCESS_KEY!}
+            unsplashAccessKey={process.env.UNSPLASH_ACCESS_KEY!}
             applicationName="unsplash_react"
             Uploader={withDefaultProps(BlobUploader, {
               onBlobLoaded: this.handleBlobLoaded,
@@ -136,7 +136,7 @@ class InsertIntoApplicationExample extends React.Component<
       <div style={{ display: "flex" }}>
         <div style={{ height: "350px", width: "450px" }}>
           <UnsplashReact
-            accessKey={process.env.UNSPLASH_ACCESS_KEY!}
+            unsplashAccessKey={process.env.UNSPLASH_ACCESS_KEY!}
             applicationName="unsplash_react"
             Uploader={InsertIntoApplicationUploader}
             photoRatio={16 / 9}
